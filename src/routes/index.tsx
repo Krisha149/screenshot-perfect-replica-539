@@ -1,23 +1,7 @@
-import { createFileRoute } from "@tanstack/react-router";
-
-// The home route ships no og:image, so serve-time hosting can inject the
-// project's social preview (explicit og:image or latest screenshot).
-export const Route = createFileRoute("/")({
-  component: Index,
-});
-
-// IMPORTANT: Replace this placeholder. See ./README.md for routing conventions.
-function Index() {
-  return (
-    <div
-      className="flex min-h-screen items-center justify-center"
-      style={{ backgroundColor: "#fcfbf8" }}
-    >
-      <img
-        data-lovable-blank-page-placeholder="REMOVE_THIS"
-        src="https://cdn.gpteng.co/blank-app-v1.svg"
-        alt="Your app will live here!"
-      />
-    </div>
-  );
-}
+import { createFileRoute, Link } from '@tanstack/react-router';
+import { ArrowUpRight, ArrowDown, ShieldCheck, Feather, Ruler, FlaskConical } from 'lucide-react';
+import { Button } from '@/components/ui/button';
+import { assets, pageHead } from '@/lib/fiberon';
+import { AboutSection, ProductSection, FeatureSection, ApplicationSection, QualitySection, ComparisonSection, CorrosionSection, ResourcesSection, KnowledgeSection, FAQSection, CalculatorTeaser, ContactSection } from '@/components/fiberon/sections';
+export const Route=createFileRoute('/')({head:()=>pageHead('GFRP Rebars — Build Stronger. Build Smarter.','Fiberon Industries manufactures corrosion-free GFRP reinforcement in Gujarat. Explore our products, technical specifications and infrastructure applications.'),component:Home});
+function Home(){return <><section className="hero"><img className="hero-image" src={assets.hero} alt="GFRP reinforcement bars against a modern concrete bridge" fetchPriority="high"/><div className="container hero-content"><span className="eyebrow"><span/>NEXT-GENERATION GFRP REINFORCEMENT</span><h1><span>Build stronger.</span><span>Build smarter.</span><span className="hero-gold">Build for the future.</span></h1><p className="hero-description">Discover the next generation of reinforcement with Fiberon GFRP Rebars—engineered for strength, durability, and corrosion-resistant infrastructure.</p><div className="hero-actions"><Button asChild><Link to="/products">Explore Our Products <ArrowUpRight/></Link></Button><Button asChild variant="outline" className="hero-outline"><Link to="/contact">Request a Quote <ArrowUpRight/></Link></Button></div></div><span className="hero-tagline">STRONGER TODAY FOR A BETTER TOMORROW</span><div className="container hero-bottom"><a href="#about" className="hero-scroll"><ArrowDown/>SCROLL TO DISCOVER</a><div className="hero-page-number"><b>01</b><span/>FIBERON INDUSTRIES</div></div></section><div className="highlights-strip"><div className="container highlights-inner">{[[ShieldCheck,'Corrosion-free','Built for demanding environments'],[Feather,'Lightweight','Easier handling & installation'],[Ruler,'6–25 mm range','Seven precision-engineered diameters'],[FlaskConical,'Every lot tested','Quality verified before dispatch']].map(([Icon,title,copy])=>{const I=Icon as typeof ShieldCheck;return <div className="highlight" key={String(title)}><I/><span><strong>{String(title)}</strong><small>{String(copy)}</small></span></div>})}</div></div><AboutSection/><ProductSection/><FeatureSection/><CorrosionSection/><ApplicationSection/><QualitySection/><ComparisonSection/><CalculatorTeaser/><ResourcesSection/><KnowledgeSection/><FAQSection/><ContactSection full/></>}

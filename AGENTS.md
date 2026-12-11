@@ -28,3 +28,9 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Website architecture
+- Keep brochure-derived company facts, product weights, technical tables and pure quantity calculations in the shared Fiberon data module so all pages use one source.
+- Use dedicated TanStack content routes with unique leaf metadata and a shared site shell, because navigation and article links must resolve directly.
+- Keep the quantity calculator a single-layer orthogonal material estimate, not a structural sizing engine, because GFRP selection requires professional verification.
+- Preserve the explicit disconnected inquiry status until real delivery is configured; never simulate submission success.

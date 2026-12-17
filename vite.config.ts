@@ -34,9 +34,20 @@ export default defineConfig({
     ? {
         prerender: {
           enabled: true,
-          crawlLinks: true,
+          crawlLinks: false,
         },
-        pages: [{ path: "/" }],
+        pages: [
+          { path: "/" },
+          { path: "/about" },
+          { path: "/applications" },
+          { path: "/benefits" },
+          { path: "/calculator" },
+          { path: "/contact" },
+          { path: "/knowledge" },
+          { path: "/products" },
+          { path: "/resources" },
+          { path: "/technical-specifications" },
+        ],
       }
     : {},
 

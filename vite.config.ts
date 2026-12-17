@@ -23,23 +23,28 @@
 
 import { defineConfig } from "@lovable.dev/vite-tanstack-config";
 
+const isGitHubActions = process.env.GITHUB_ACTIONS === "true";
+
 export default defineConfig({
-  tanstackStart: {
-    server: {
-      entry: "server",
-    },
-  },
+  // Keep Lovable's normal Nitro setup, but disable it for GitHub Pages.
+  nitro: isGitHubActions ? false : undefined,
 
-  nitro: {
-    preset: "github-pages",
-    prerender: {
-      routes: ["/"],
-      crawlLinks: true,
-    },
-  },
+  // Generate static pages for GitHub Pages.
+  tanstackStart: isGitHubActions
+    ? {
+        prerender: {
+          enabled: true,
+          crawlLinks: true,
+        },
+        pages: [{ path: "/" }],
+      }
+    : {},
 
+  // GitHub Pages hosts this project under its repository name.
   vite: {
-    base: "/screenshot-perfect-replica-539/",
+    base: isGitHubActions
+      ? "/screenshot-perfect-replica-539/"
+      : "/",
   },
 });
 

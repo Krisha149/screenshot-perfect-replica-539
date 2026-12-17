@@ -33,6 +33,9 @@ jobs:
         with:
           node-version: 22
 
+      - name: Download Lovable assets for GitHub Pages
+        run: node scripts/sync-lovable-assets.mjs
+
       - name: Install dependencies
         run: npm ci
 

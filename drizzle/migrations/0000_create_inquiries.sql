@@ -1,0 +1,9 @@
+CREATE TABLE public.inquiries (id uuid PRIMARY KEY DEFAULT gen_random_uuid(), name text NOT NULL CHECK(length(name) BETWEEN 2 AND 100), email text NOT NULL CHECK(length(email)<=255), phone text NOT NULL CHECK(phone ~ '^[0-9]{10}$'), company text NOT NULL DEFAULT '', project_type text NOT NULL, diameter text NOT NULL DEFAULT '', quantity text NOT NULL DEFAULT '', city text NOT NULL DEFAULT '', message text NOT NULL CHECK(length(message) BETWEEN 10 AND 2000), created_at timestamptz NOT NULL DEFAULT now(), email_sent boolean NOT NULL DEFAULT false);
+GRANT INSERT ON public.inquiries TO anon, authenticated;
+GRANT ALL ON public.inquiries TO service_role;
+ALTER TABLE public.inquiries ENABLE ROW LEVEL SECURITY;
+CREATE POLICY "Visitors can submit inquiries" ON public.inquiries FOR INSERT TO anon, authenticated WITH CHECK (email_sent = false);
+CREATE INDEX inquiries_email_created_idx ON public.inquiries(email,created_at DESC);
+CREATE INDEX inquiries_phone_created_idx ON public.inquiries(phone,created_at DESC);
+CREATE FUNCTION public.limit_inquiries() RETURNS trigger LANGUAGE plpgsql SET search_path = public AS $$ BEGIN PERFORM pg_advisory_xact_lock(hashtextextended(NEW.email,0)); PERFORM pg_advisory_xact_lock(hashtextextended(NEW.phone,1)); IF (SELECT count(*) FROM public.inquiries WHERE (email=NEW.email OR phone=NEW.phone) AND created_at>now()-interval '10 minutes') >= 3 THEN RAISE EXCEPTION 'inquiry_rate_limit'; END IF; NEW.created_at=now(); RETURN NEW; END; $$;
+CREATE TRIGGER enforce_inquiry_limit BEFORE INSERT ON public.inquiries FOR EACH ROW EXECUTE FUNCTION public.limit_inquiries();

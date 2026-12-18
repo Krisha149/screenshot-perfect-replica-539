@@ -33,4 +33,4 @@ use the editor.
 - Keep brochure-derived company facts, product weights, technical tables and pure quantity calculations in the shared Fiberon data module so all pages use one source.
 - Use dedicated TanStack content routes with unique leaf metadata and a shared site shell, because navigation and article links must resolve directly.
 - Keep the quantity calculator a single-layer orthogonal material estimate, not a structural sizing engine, because GFRP selection requires professional verification.
-- Preserve the explicit disconnected inquiry status until real delivery is configured; never simulate submission success.
+- Inquiry actions validate shared schemas, store privately and enforce database-level repeat limits; show delivery success only after a real email send succeeds.

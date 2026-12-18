@@ -8,6 +8,13 @@
       "when": 1797592030264,
       "tag": "0000_create_inquiries",
       "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1797592626581,
+      "tag": "0001_secure_inquiry_limit",
+      "breakpoints": true
     }
   ]
 }

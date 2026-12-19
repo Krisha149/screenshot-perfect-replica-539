@@ -5,7 +5,7 @@ import p12 from '@/assets/crisp-p12.webp.asset.json';
 import p16 from '@/assets/crisp-p16.webp.asset.json';
 import p20 from '@/assets/crisp-p20.webp.asset.json';
 import p25 from '@/assets/crisp-p25.webp.asset.json';
-import logo from '@/assets/fiberon-logo.asset.json';
+import logo from '@/assets/fiberon-logo-transparent.png.asset.json';
 import brochure from '@/assets/fiberon-brochure.asset.json';
 import hero from '@/assets/reinforcement-hero.asset.json';
 import product from '@/assets/gfrp-product.asset.json';
@@ -22,7 +22,7 @@ import tunnel from '@/assets/crisp-tunnel.webp.asset.json';
 const assetUrl = (url: string) => `${import.meta.env.BASE_URL}${url.replace(/^\/+/, '')}`;
 
 export const assets = { logo: assetUrl(logo.url), brochure: assetUrl(brochure.url), hero: assetUrl(hero.url), product: assetUrl(product.url), factory: assetUrl(factory.url) };
-export const company = { name: 'Fiberon Industries', email: 'fiberonindustries@gmail.com', phones: ['+91 6359983999', '+91 6354532218'], address: 'FF - 59, Aakar Avenue, Radhanpur Road, Panchot, Mahesana - 384002, Gujarat, India.', whatsapp: 'https://wa.me/916359983999?text='+encodeURIComponent('Hello Fiberon Industries, I am interested in your GFRP rebars. Please share more details.') };
+export const company = { name: 'Fiberon Industries', email: 'fiberonindustries@gmail.com', phones: ['+91 6359983999'], address: 'FF - 59, Aakar Avenue, Radhanpur Road, Panchot, Mahesana - 384002, Gujarat, India.', whatsapp: 'https://wa.me/916359983999?text='+encodeURIComponent('Hello Fiberon Industries, I am interested in your GFRP rebars. Please share more details.') };
 export const products = [{ diameter:6, image:assetUrl(p06.url), weight:0.065 },{ diameter:8, image:assetUrl(p08.url), weight:0.116 },{ diameter:10, image:assetUrl(p10.url), weight:0.175 },{ diameter:12, image:assetUrl(p12.url), weight:0.25 },{ diameter:16, image:assetUrl(p16.url), weight:0.45 },{ diameter:20, image:assetUrl(p20.url), weight:0.685 },{ diameter:25, image:assetUrl(p25.url), weight:1.07 }];
 export const specifications = [
  ['Glass content','%','≥ 75','≥ 80'],
